@@ -1,0 +1,44 @@
+<div class="container-fluid">
+  <div class="row vh-100">
+    <div class="col-12 col-md-3 col-xl-2 px-sm-2 px-0 bg-dark d-flex border-end border-secondary border-opacity-10">
+      <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100 w-100">
+        
+        <a href="/" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-decoration-none">
+          <span class="fs-5 d-none d-sm-inline mt-3 fw-bold text-primary-idat">Sistema Académico</span>
+        </a>
+
+        <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100 mt-2" id="menu">
+          
+          <li class="nav-item w-100 mb-2">
+            <a routerLink="/dashboard/cursos" routerLinkActive="active" class="nav-link align-middle px-3">
+              <i class="bi bi-journal-bookmark-fill me-2"></i> 
+              <span class="d-none d-sm-inline">Gestión de Cursos</span>
+            </a>
+          </li>
+
+          <li class="nav-item w-100 mb-2">
+            <a routerLink="/dashboard/usuarios" routerLinkActive="active" class="nav-link align-middle px-3">
+              <i class="bi bi-people-fill me-2"></i> 
+              <span class="d-none d-sm-inline">Usuarios</span>
+            </a>
+          </li>
+          
+        </ul>
+
+        <hr class="w-100 border-secondary opacity-25">
+        
+        <div class="dropdown pb-4 mt-auto w-100">
+          <button (click)="logout()" class="btn btn-outline-danger w-100 btn-sm rounded-pill">
+            <i class="bi bi-box-arrow-right me-1"></i> Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col py-3 bg-light">
+      <div class="container">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

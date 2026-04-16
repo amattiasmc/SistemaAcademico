@@ -1,0 +1,102 @@
+<div class="container-fluid mt-4 px-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark mb-0">Mis Cursos</h2>
+    <button (click)="prepararNuevo()" class="btn btn-primary rounded-pill px-4 shadow-sm" 
+            data-bs-toggle="modal" data-bs-target="#cursoModal">
+      <i class="bi bi-plus-circle me-2"></i>Nuevo Curso
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center p-5">
+    <div class="spinner-border text-primary-idat" role="status"></div>
+    <p class="mt-2 text-muted">Cargando cursos...</p>
+  </div>
+
+  <div *ngIf="!loading" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let curso of listaCursos">
+      <div class="card h-100 shadow-sm border-0 curso-card" style="border-radius: 20px;">
+        <div class="card-body p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <span class="badge bg-idat-light text-primary-idat rounded-pill">
+              ID #{{ curso.id }}
+            </span>
+            <span class="badge bg-light text-secondary border rounded-pill">
+              {{ curso.creditos }} Créditos
+            </span>
+          </div>
+
+          <h5 class="card-title fw-bold mb-2">{{ curso.nombre }}</h5>
+          <p class="card-text text-muted mb-4">
+            <i class="bi bi-person-workspace me-2"></i>{{ curso.profesor }}
+          </p>
+
+          <div class="d-flex gap-2 mt-auto">
+            <button (click)="prepararEditar(curso)" class="btn btn-outline-warning w-100 btn-sm rounded-pill fw-bold"
+                    data-bs-toggle="modal" data-bs-target="#cursoModal">
+              <i class="bi bi-pencil me-1"></i> Editar
+            </button>
+            <button (click)="eliminarCurso(curso.id)" class="btn btn-outline-danger w-100 btn-sm rounded-pill fw-bold">
+              <i class="bi bi-trash me-1"></i> Borrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cursoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 1.5rem;">
+      
+      <div class="modal-header border-0 pt-4 px-4">
+        <h5 class="modal-title fw-bold">
+          {{ isEdit ? 'Actualizar Detalles del Curso' : 'Registrar Nuevo Curso' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <form #formCurso="ngForm">
+          
+          <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">NOMBRE DEL CURSO</label>
+            <input type="text" class="form-control shadow-sm" [(ngModel)]="cursoForm.nombre" 
+                   name="nombre" #cNombre="ngModel" required
+                   [ngClass]="{'is-invalid': cNombre.invalid && (cNombre.touched || formCurso.submitted)}">
+            <div class="invalid-feedback">Debe ingresar el nombre del curso.</div>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">PROFESOR ENCARGADO</label>
+            <input type="text" class="form-control shadow-sm" [(ngModel)]="cursoForm.profesor" 
+                   name="profesor" #cProfesor="ngModel" required
+                   [ngClass]="{'is-invalid': cProfesor.invalid && (cProfesor.touched || formCurso.submitted)}">
+            <div class="invalid-feedback">Debe asignar un profesor.</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-muted small fw-bold">NÚMERO DE CRÉDITOS</label>
+            <input type="number" class="form-control shadow-sm" [(ngModel)]="cursoForm.creditos" 
+                   name="creditos" #cCreditos="ngModel" required min="1" max="10"
+                   [ngClass]="{'is-invalid': cCreditos.invalid && (cCreditos.touched || formCurso.submitted)}">
+            <div class="invalid-feedback">Ingrese un valor entre 1 y 10.</div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer border-0 pb-4 px-4">
+        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" (click)="guardarCurso()" 
+                class="btn btn-primary rounded-pill px-4 shadow" 
+                [disabled]="formCurso.invalid"
+                data-bs-dismiss="modal">
+          <i class="bi bi-save2 me-1"></i>
+          {{ isEdit ? 'Guardar Cambios' : 'Registrar Curso' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

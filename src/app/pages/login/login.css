@@ -1,0 +1,26 @@
+/* login.css */
+.card {
+  border-radius: 20px; /* Bordes mucho más redondeados */
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Sombra más suave y moderna */
+  padding: 2.5rem !important;
+}
+
+.btn-primary {
+  border-radius: 12px; /* Botón también redondeado */
+  transition: all 0.3s ease;
+}
+
+.form-control {
+  border-radius: 10px; /* Inputs redondeados */
+  padding: 12px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif !important;
+  background-color: #f4f7f6; /* Un gris muy claro de fondo queda mejor que el blanco puro */
+}
+
+h2, h4, .fw-bold {
+  font-weight: 600; /* Para que los títulos resalten más */
+}

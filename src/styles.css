@@ -1,1 +1,155 @@
-/* You can add global styles to this file, and also import other style files */
+/* 1. LOS IMPORTS SIEMPRE PRIMERO */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* 2. VARIABLES DE COLORES - PALETA ESMERALDA */
+:root {
+  --idat-primary: #10b981;        /* Esmeralda Principal */
+  --idat-primary-dark: #059669;   /* Esmeralda Oscuro para hover */
+  --idat-primary-light: #d1fae5;  /* Para fondos suaves o badges */
+  --idat-red: #ef4444;            /* Un rojo más moderno (estilo Tailwind) */
+  --idat-bg: #f8fafc;             /* Fondo gris azulado muy claro */
+}
+
+/* Clases de utilidad actualizadas */
+.bg-idat { background-color: var(--idat-primary) !important; }
+.btn-idat { background-color: var(--idat-primary); color: white; border: none; }
+.btn-idat:hover { background-color: var(--idat-primary-dark); }
+
+/* --- CLASE PARA EL TÍTULO DEL LOGIN --- */
+.text-primary-idat {
+  color: var(--idat-primary) !important;
+}
+
+/* 3. CONFIGURACIÓN GLOBAL */
+body {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px;
+  background-color: var(--idat-bg); 
+  margin: 0;
+  color: #1e293b; /* Un gris oscuro más moderno que el #333 */
+}
+
+/* 4. REDONDEO DE TARJETAS Y CONTENEDORES */
+.card {
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  overflow: hidden; 
+}
+
+/* 5. ESTILO DE TABLAS COMPACTAS Y MODERNAS */
+.table {
+  border-collapse: separate;
+  border-spacing: 0 5px; 
+}
+
+.table thead th {
+  background-color: transparent !important; /* Quitamos el negro */
+  color: #64748b !important; /* Gris profesional para encabezados */
+  border: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 12px 15px !important;
+}
+
+.table tbody td {
+  background-color: white;
+  font-size: 14px;
+  padding: 12px 15px !important;
+  vertical-align: middle;
+  border: none !important;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f5f9 !important;
+  transform: translateY(-1px);
+}
+
+/* 6. BOTONES, NAV-LINKS Y BADGES */
+.btn-primary {
+  background-color: var(--idat-primary) !important;
+  border-color: var(--idat-primary) !important;
+  border-radius: 17px !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--idat-primary-dark) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.nav-link.active {
+  background-color: var(--idat-primary-light) !important;
+  color: var(--idat-primary-dark) !important;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.badge {
+  border-radius: 8px !important; 
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* 7. INPUTS Y FORMULARIOS */
+.form-control {
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+}
+
+.form-control:focus {
+  border-color: var(--idat-primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); /* Sombra verde suave */
+}
+
+/* Estilo para los Modals */
+.modal-content {
+  border-radius: 20px !important;
+  border: none;
+}
+
+.form-select {
+  border-radius: 10px !important;
+  font-size: 14px;
+}
+
+/* --- COLOR DEL TÍTULO DEL SIDEBAR --- */
+.sidebar h1, .sidebar h2, .sidebar .brand-title {
+  color: var(--idat-primary) !important; /* El verde esmeralda */
+  transition: color 0.3s ease;
+}
+
+/* --- ESTADO SELECCIONADO (ACTIVE) --- */
+/* Esto cambia el fondo azul que se ve en la imagen por el verde */
+.nav-link.active {
+  background-color: var(--idat-primary) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+  border: none !important;
+}
+
+/* --- EFECTO HOVER EN EL MENÚ --- */
+.nav-link:hover:not(.active) {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: var(--idat-primary) !important;
+}
+
+/* --- ICONOS DENTRO DEL SIDEBAR --- */
+.nav-link i {
+  transition: color 0.3s ease;
+}
+
+.nav-link.active i {
+  color: white !important;
+}

@@ -1,0 +1,35 @@
+/* Quitar bordes y fondos oscuros de la tabla */
+.table thead th {
+  background-color: transparent !important; /* Eliminamos el fondo negro de image_789cc4.png */
+  color: #6c757d !important; /* Color gris suave para encabezados */
+  font-weight: 600;
+  border-bottom: 2px solid #f0f0f0 !important;
+}
+
+/* Efecto de filas limpias */
+.table tbody td {
+  border-bottom: 1px solid #f8f9fa;
+  padding: 15px 12px !important;
+}
+
+/* Opcional: Si quieres que cada fila parezca una "mini-card" */
+.table tbody tr {
+  transition: all 0.2s;
+}
+
+.table tbody tr:hover {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transform: scale(1.01);
+}
+
+.table {
+  background-color: white;
+  border-radius: 12px; /* Un poco de redondeo a la tabla misma */
+  overflow: hidden;
+}
+
+.table thead th {
+  padding: 15px !important;
+  border-bottom: 2px solid #f4f7f9 !important;
+}

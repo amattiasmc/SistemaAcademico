@@ -1,0 +1,23 @@
+/* Redondear los botones del menú lateral */
+.nav-link {
+  border-radius: 18px !important; /* Bordes redondeados */
+  margin: 8px 15px; /* Separación para que no choquen con los bordes del menú */
+  padding: 10px 20px;
+  transition: all 0.3s ease; /* Suaviza el cambio de color al pasar el mouse */
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio entre el icono y el texto */
+}
+
+/* Color cuando el botón está activo (como el azul de tu imagen) */
+.nav-link.active {
+  background-color: #0d6efd !important; /* Azul de IDAT/Bootstrap */
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3); /* Sombra azul para que resalte */
+  color: white !important;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.nav-link:hover:not(.active) {
+  background-color: rgba(13, 110, 253, 0.1); /* Un azul muy bajito */
+  color: #0d6efd !important;
+}
